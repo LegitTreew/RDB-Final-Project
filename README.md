@@ -53,8 +53,8 @@ RDB-Final-Project/
 |
 |-- README.md
 |
-`-- sql/
-    `-- gym_database.sql
+  -- sql/
+    -- gym_database.sql
 ```
 
 ## 04 / DATABASE STRUCTURE
