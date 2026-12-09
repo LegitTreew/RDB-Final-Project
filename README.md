@@ -15,6 +15,10 @@ R E L A T I O N A L   D A T A B A S E   P R O J E C T
 
 ---
 
+<div align="right">
+  <img src="SIMON.png" alt="SIMON" width="180">
+</div>
+
 ## 1. Project Overview
 
 This project was developed for the Relational Database Final Project. It focuses on designing and implementing a relational database for a gym management system.
