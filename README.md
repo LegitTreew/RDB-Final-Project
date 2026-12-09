@@ -14,9 +14,21 @@ R E L A T I O N A L   D A T A B A S E   P R O J E C T
 **A relational database for gym memberships, fitness classes, bookings, and payments.**
 
 ---
-## 1. Project Overview
+<table>
+  <tr>
+    <td width="75%" valign="middle">
+      <h1>GYM MANAGEMENT DATABASE</h1>
+      <b>A relational database for gym memberships, fitness classes, bookings, and payments.</b>
+    </td>
+    <td width="25%" align="right" valign="middle">
+      <img src="SIMON.png" width="150" alt="SIMON">
+    </td>
+  </tr>
+</table>
 
-<img align="right" src="SIMON.png" width="250" alt="SIMON">
+---
+
+## 1. Project Overview
 
 This project was developed for the Relational Database Final Project. It focuses on designing and implementing a relational database for a gym management system.
 
@@ -29,8 +41,6 @@ This project was developed for the Relational Database Final Project. It focuses
 | Environment | XAMPP / phpMyAdmin |
 | Storage engine | InnoDB |
 | Currency | Indonesian Rupiah (IDR) |
-
-<br clear="right">
 
 ## 2. Group Members
 
