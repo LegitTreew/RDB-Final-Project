@@ -1,5 +1,3 @@
-<div align="center">
-
 ```text
 ██████╗ ███╗   ██╗██╗  ██╗
 ██╔══██╗████╗  ██║██║  ██║
@@ -7,7 +5,6 @@
 ██║  ██║██║╚██╗██║██╔══██║
 ██████╔╝██║ ╚████║██║  ██║
 ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝
-                          
 
 R E L A T I O N A L   D A T A B A S E   P R O J E C T
 ```
@@ -16,20 +13,14 @@ R E L A T I O N A L   D A T A B A S E   P R O J E C T
 
 **A relational database for gym memberships, fitness classes, bookings, and payments.**
 
-[![MySQL](https://img.shields.io/badge/DBMS-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![InnoDB](https://img.shields.io/badge/ENGINE-InnoDB-4479A1?style=flat-square)](https://dev.mysql.com/doc/refman/8.0/en/innodb-introduction.html)
-[![Project](https://img.shields.io/badge/PROJECT-Academic-555555?style=flat-square)](.)
-
-</div>
-
 ---
 
-## 01 / PROJECT OVERVIEW
+## 1. Project Overview
 
 This project was developed for the Relational Database Final Project. It focuses on designing and implementing a relational database for a gym management system.
 
-| PROPERTY | DETAILS |
-|:--|:--|
+| Property | Details |
+|---|---|
 | Course | Relational Database Final Project |
 | Theme | 07 - Gym |
 | Database | `final_gym` |
@@ -38,31 +29,27 @@ This project was developed for the Relational Database Final Project. It focuses
 | Storage engine | InnoDB |
 | Currency | Indonesian Rupiah (IDR) |
 
-## 02 / GROUP MEMBERS
+## 2. Group Members
 
-| NO. | NAME |
-|:--:|:--|
-| 01 | Denis Prayoga De Grazia |
-| 02 | Nathanael Sondakh |
-| 03 | Handy Kristianto |
+- Denis Prayoga De Grazia
+- Nathanael Sondakh
+- Handy Kristianto
 
-## 03 / REPOSITORY STRUCTURE
+## 3. Repository Structure
 
 ```text
 RDB-Final-Project/
-|
-|-- README.md
-|
-  -- sql/
-    -- gym_database.sql
+├── README.md
+└── sql/
+    └── gym_database.sql
 ```
 
-## 04 / DATABASE STRUCTURE
+## 4. Database Structure
 
 The database consists of **8 related tables**.
 
-| TABLE | DESCRIPTION |
-|:--|:--|
+| Table | Description |
+|---|---|
 | `membership_plans` | Stores membership plan names and monthly fees. |
 | `payment_statuses` | Stores unpaid, paid, and refunded statuses. |
 | `trainers` | Stores gym trainer information. |
@@ -72,9 +59,9 @@ The database consists of **8 related tables**.
 | `membership_invoices` | Stores monthly membership invoices. |
 | `membership_payments` | Stores payment records linked to invoices. |
 
-### RELATIONSHIPS AND CONSTRAINTS
+### Relationships and Constraints
 
-- **Many-to-many relationship:** Members and fitness classes are connected through the `bookings` table.
+- **Many-to-many:** Members and fitness classes are connected through `bookings`.
 - **Relationship attributes:** Each booking stores a booking date and status.
 - **Optional relationship:** An invoice can have zero or one associated payment.
 - **Referential integrity:** Foreign keys maintain relationships between tables.
@@ -82,7 +69,7 @@ The database consists of **8 related tables**.
 - **Uniqueness:** UNIQUE constraints prevent duplicate records and duplicate live bookings.
 - **Data types:** Monetary values use `DECIMAL(12,2)`.
 
-## 05 / SAMPLE DATA
+## 5. Sample Data
 
 The database includes:
 
@@ -92,55 +79,51 @@ The database includes:
 - 2 membership plans
 - 16 booking records, including one cancelled booking
 
-The sample data also preserves specific test cases:
+The sample data includes these test cases:
 
-| TEST CASE | EXPECTED DATABASE CONDITION |
-|:--|:--|
+| Test case | Expected condition |
+|---|---|
 | Member with no bookings | Gilang |
 | Class with no bookings | Pilates Sabtu |
 | Cancelled booking | Cakra's Yoga Senin booking |
 | Unpaid membership | Eka |
-| Invoice without payment record | Gilang |
+| Invoice without a payment record | Gilang |
 
-## 06 / VIEWS AND INDEX
+## 6. Views and Index
 
-### VIEWS
+### Views
 
-| VIEW | PURPOSE |
-|:--|:--|
+| View | Purpose |
+|---|---|
 | `v_live_bookings` | Displays live bookings with member, class, and trainer details. |
 | `v_membership_payment_status` | Displays members' December invoices and payment statuses. |
 
-### INDEX
+### Index
 
-`idx_bookings_status_class` is created on the booking status and class ID to support queries that filter bookings using these columns.
+`idx_bookings_status_class` is created on booking status and class ID to support queries that filter bookings using these columns.
 
-## 07 / BUSINESS QUERIES
+## 7. Business Queries
 
-The SQL file contains six required business queries:
+The SQL file contains six business queries:
 
-| NO. | QUERY PURPOSE |
-|:--:|:--|
-| 01 | Display live bookings with member, class, and trainer details. |
-| 02 | Find members who have never booked a class. |
-| 03 | Find classes that have no bookings. |
-| 04 | Find classes with at least three live bookings. |
-| 05 | Find members whose booking count is above the average. |
-| 06 | Display every member's payment status, including unpaid or missing payments. |
+1. Display live bookings with member, class, and trainer details.
+2. Find members who have never booked a class.
+3. Find classes that have no bookings.
+4. Find classes with at least three live bookings.
+5. Find members whose booking count is above the average.
+6. Display every member's payment status, including unpaid or missing payments.
 
-**SQL concepts demonstrated**
+**SQL concepts demonstrated:** `INNER JOIN`, `LEFT JOIN`, `GROUP BY`, `HAVING`, subqueries, and `UNION ALL`.
 
-`INNER JOIN` / `LEFT JOIN` / `GROUP BY` / `HAVING` / Subqueries / `UNION ALL`
+## 8. Installation and Execution
 
-## 08 / INSTALLATION AND EXECUTION
-
-### REQUIREMENTS
+### Requirements
 
 - [XAMPP](https://www.apachefriends.org/)
 - Web browser
 - phpMyAdmin
 
-### SETUP
+### Setup
 
 1. Open the XAMPP Control Panel.
 2. Start **Apache** and **MySQL**.
@@ -151,10 +134,9 @@ The SQL file contains six required business queries:
 7. Click **Go** to execute the script.
 8. Select the `final_gym` database to browse its tables and views.
 
-> [!WARNING]
-> The setup script drops and recreates the project tables before inserting sample data. Running it again resets the existing project data. Back up any data you need before rerunning the script.
+> **Warning:** The setup script drops and recreates the project tables before inserting sample data. Running it again resets the existing project data. Back up any data you need before rerunning the script.
 
-## 09 / TRANSACTION DEMONSTRATION
+## 9. Transaction Demonstration
 
 The final section of the SQL script demonstrates transaction control:
 
@@ -168,25 +150,10 @@ WHERE plan_name = 'Student';
 ROLLBACK;
 ```
 
-The Student plan fee is temporarily increased by Rp10,000. The `ROLLBACK` command then undoes the update and restores the original value.
+The Student plan fee is temporarily increased by Rp10,000. The `ROLLBACK` command undoes the update and restores the original value.
 
-## 10 / PROJECT FILE
+## 10. Project File
 
 The complete database implementation is available here:
 
 [`sql/gym_database.sql`](sql/gym_database.sql)
-
----
-
-<div align="center">
-
-```text
-------------------------------------------------------------
-          RELATIONAL DATABASE FINAL PROJECT
-                     THEME 07 - GYM
-------------------------------------------------------------
-             DENIS  /  NATHANAEL  /  HANDY
-------------------------------------------------------------
-```
-
-</div>
